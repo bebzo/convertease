@@ -1,0 +1,30 @@
+{
+  "name": "convertease",
+  "version": "1.0.0",
+  "description": "Application web gratuite de conversion de fichiers (HTML→PDF, Markdown→HTML/PDF, Images)",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx serve .",
+    "deploy": "vercel --prod"
+  },
+  "keywords": [
+    "converter",
+    "pdf",
+    "html",
+    "markdown",
+    "image",
+    "conversion",
+    "free",
+    "client-side"
+  ],
+  "author": "MiniMax Agent",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/convertease.git"
+  },
+  "devDependencies": {
+    "serve": "^14.2.0",
+    "vercel": "^33.0.0"
+  }
+}

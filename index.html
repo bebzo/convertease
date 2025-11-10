@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Convertisseur de fichiers gratuit en ligne. Convertissez HTML vers PDF, Markdown vers HTML/PDF, et entre formats d'images. 100% gratuit, privé et côté client.">
+    <meta name="keywords" content="convertisseur, PDF, HTML, Markdown, images, conversion gratuite, en ligne">
+    <meta name="author" content="MiniMax Agent">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ConvertEase - Convertisseur de Fichiers Gratuit">
+    <meta property="og:description" content="Convertisseur de fichiers 100% gratuit et côté client. HTML→PDF, Markdown→HTML/PDF, conversion d'images.">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ConvertEase - Convertisseur de Fichiers Gratuit">
+    <meta name="twitter:description" content="Convertisseur de fichiers 100% gratuit et côté client. HTML→PDF, Markdown→HTML/PDF, conversion d'images.">
+    
+    <title>ConvertEase - Convertisseur de Fichiers Gratuit</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="32" height="32" rx="8" fill="#0066FF"/>
+                        <path d="M16 8L24 16L16 24" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M8 16H24" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    ConvertEase
+                </h1>
+                <p class="tagline">Convertisseur de fichiers gratuit et rapide</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <!-- Conversion Type Selector -->
+            <div class="conversion-selector">
+                <h2>Choisissez votre type de conversion</h2>
+                <div class="conversion-options">
+                    <button class="conversion-btn active" data-type="html-pdf">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                        </svg>
+                        <span>HTML → PDF</span>
+                    </button>
+                    <button class="conversion-btn" data-type="md-html">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 7V4h16v3M9 20h6M12 4v16"/>
+                        </svg>
+                        <span>Markdown → HTML</span>
+                    </button>
+                    <button class="conversion-btn" data-type="md-pdf">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                        </svg>
+                        <span>Markdown → PDF</span>
+                    </button>
+                    <button class="conversion-btn" data-type="image">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <circle cx="8.5" cy="8.5" r="1.5"/>
+                            <polyline points="21 15 16 10 5 21"/>
+                        </svg>
+                        <span>Conversion d'Images</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Drop Zone -->
+            <div class="drop-zone" id="dropZone">
+                <svg class="drop-icon" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 0 2 2h4"/>
+                    <path d="M21 10v1a2 2 0 0 0 2 2h1"/>
+                    <path d="M17 21v-8a2 2 0 0 1 2-2h8"/>
+                    <path d="M8 19v-4a2 2 0 0 1 2-2h4"/>
+                    <path d="M22 9l-5 5-5-5"/>
+                </svg>
+                <h3 class="drop-title">Glissez-déposez vos fichiers ici</h3>
+                <p class="drop-text">ou</p>
+                <button class="btn-primary" id="selectBtn">Sélectionner des fichiers</button>
+                <input type="file" id="fileInput" multiple hidden>
+                <p class="drop-hint" id="dropHint">Fichiers acceptés: .html</p>
+            </div>
+
+            <!-- Image Conversion Options (hidden by default) -->
+            <div class="image-options" id="imageOptions" style="display: none;">
+                <h3>Format de sortie</h3>
+                <div class="format-selector">
+                    <button class="format-btn active" data-format="png">PNG</button>
+                    <button class="format-btn" data-format="jpeg">JPEG</button>
+                    <button class="format-btn" data-format="webp">WebP</button>
+                </div>
+            </div>
+
+            <!-- Files List -->
+            <div class="files-section" id="filesSection" style="display: none;">
+                <h2>Fichiers</h2>
+                <div class="files-list" id="filesList"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 ConvertEase - Conversion de fichiers 100% gratuite et côté client</p>
+        </div>
+    </footer>
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
